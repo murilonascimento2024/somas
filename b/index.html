@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SOMAS · MN² — consultoria científica em epidemiologia, bioestatística e métodos de pesquisa em saúde.">
+<meta name="theme-color" content="#080C10">
+<title>SOMAS · MN² · Versão B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Direção: laboratório analítico — fundo escuro, grade de precisão, acento verde-neon, layout bento */
+:root{
+  --bg:#070A0E;
+  --bg-2:#0C1116;
+  --card:#11171E;
+  --card-2:#161E27;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --teal:#00D39E;
+  --teal-dim:rgba(0,211,158,.12);
+  --teal-glow:rgba(0,211,158,.35);
+  --gold:#D9A54A;
+  --text:#EAF0F6;
+  --muted:#8393A5;
+  --muted-2:#5A6878;
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --serif:'DM Serif Display',Georgia,'Times New Roman',serif;
+  --max:1240px;
+  --pad:clamp(1.2rem,5vw,2.5rem);
+  --r:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:1.02rem;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);pointer-events:none;z-index:0;opacity:.55}
+main,header,footer{position:relative;z-index:1}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+::selection{background:var(--teal);color:#021a12}
+.skip{position:absolute;left:1rem;top:-80px;background:var(--teal);color:#021a12;padding:.6rem 1rem;border-radius:8px;z-index:300;font-weight:700;text-decoration:none}
+.skip:focus{top:1rem}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+
+/* Cabeçalho */
+.nav{position:sticky;top:0;z-index:100;background:rgba(7,10,14,.78);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line)}
+.nav-in{height:70px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.brand-s{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--teal);text-shadow:0 0 18px var(--teal-glow)}
+.brand-t{font-weight:600;letter-spacing:.12em;font-size:.92rem;white-space:nowrap}
+.brand-t span{color:var(--muted);font-weight:400}
+.nav ul{list-style:none;display:flex;gap:1.5rem;align-items:center}
+.nav ul a{font-size:.88rem;color:var(--muted);text-decoration:none;transition:color .2s;font-weight:500}
+.nav ul a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.78rem 1.4rem;border-radius:10px;font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,box-shadow .25s,transform .2s,border-color .2s;white-space:nowrap;line-height:1.2}
+.btn:hover{transform:translateY(-1px)}
+.btn-teal{background:var(--teal);color:#03150F;box-shadow:0 0 0 0 var(--teal-glow)}
+.btn-teal:hover{box-shadow:0 0 28px var(--teal-glow)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.nav .btn{min-height:42px;padding:.55rem 1.05rem;font-size:.86rem}
+
+/* Hero */
+.hero{padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(2.5rem,6vw,4.5rem);align-items:center}
+.pretag{display:inline-flex;align-items:center;gap:.6rem;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(0,211,158,.3);background:var(--teal-dim);border-radius:999px;padding:.42rem .95rem;margin-bottom:1.8rem}
+.pretag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.01em;margin-bottom:1.4rem;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--teal);text-shadow:0 0 30px rgba(0,211,158,.25)}
+.hero h1 .dim{color:var(--muted)}
+.hero .lead{color:var(--muted);font-size:1.12rem;max-width:50ch;margin-bottom:2.2rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.4rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:1.6rem;gap:1rem;max-width:580px}
+.metric-n{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--text)}
+.metric-n b{font-family:var(--sans);font-size:1rem;color:var(--teal);font-weight:600;vertical-align:top;margin-left:2px}
+.metric-l{font-size:.84rem;color:var(--muted);margin-top:.4rem;line-height:1.4}
+
+/* Cartão de marca (direita) */
+.hero-panel{background:linear-gradient(160deg,var(--card-2),var(--bg-2));border:1px solid var(--line-2);border-radius:24px;padding:2.2rem;position:relative;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.hero-panel::after{content:"";position:absolute;width:300px;height:300px;right:-110px;top:-110px;background:radial-gradient(circle,rgba(0,211,158,.25),transparent 65%);pointer-events:none}
+.panel-top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.6rem}
+.panel-top b{color:var(--teal);font-weight:600}
+.panel-sigma{font-family:var(--serif);font-size:7rem;line-height:.9;color:var(--teal);text-shadow:0 0 40px var(--teal-glow);margin-bottom:1rem}
+.panel-name{font-family:var(--serif);font-size:2.4rem;letter-spacing:.2em;line-height:1;margin-bottom:.8rem}
+.panel-line{height:1px;background:linear-gradient(90deg,var(--teal),transparent);margin:1rem 0}
+.panel-tag{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.8}
+.panel-desc{position:relative;margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--line);font-size:.98rem;line-height:1.7;color:var(--text);opacity:.86}
+.panel-bars{display:grid;gap:.7rem;margin-top:1.6rem}
+.bar-row{display:grid;grid-template-columns:110px 1fr 40px;gap:.7rem;align-items:center;font-size:.78rem;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#7AF5D0);width:var(--w);transform-origin:left;animation:grow 1.4s .3s both cubic-bezier(.2,.7,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Faixa de confiança (trazida da versão A) */
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-i{padding:1.4rem 1.5rem 1.4rem 0;display:flex;flex-direction:column;gap:.35rem}
+.trust-i+.trust-i{padding-left:1.5rem;border-left:1px solid var(--line)}
+.trust-t{font-family:var(--serif);font-size:1.25rem;line-height:1.2;color:var(--teal)}
+.trust-d{font-size:.9rem;line-height:1.45;color:var(--muted)}
+@media (max-width:1040px){
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust-i:nth-child(3){padding-left:0;border-left:0}
+  .trust-i:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .trust{grid-template-columns:1fr}
+  .trust-i,.trust-i+.trust-i{padding:1.1rem 0;border-left:0}
+  .trust-i+.trust-i{border-top:1px solid var(--line)}
+}
+
+/* Faixa de métodos */
+.marquee{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:1rem 0}
+.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:scroll 40s linear infinite;font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.marquee-track span{display:inline-flex;align-items:center;gap:2.5rem}
+.marquee-track span::after{content:"◆";color:var(--teal);font-size:.6rem}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Cabeçalhos de seção */
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:1.1rem}
+.kicker::before{content:"//";color:var(--muted-2)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:1rem;max-width:22ch;text-wrap:balance}
+.h2 em{font-style:italic;color:var(--teal)}
+.lead{color:var(--muted);font-size:1.06rem;max-width:58ch}
+.sec-head{margin-bottom:3rem}
+
+/* Sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,5rem);align-items:start}
+.about p{color:var(--muted);margin-bottom:1.1rem;font-size:1.04rem}
+.about strong{color:var(--text);font-weight:600}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.spec-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;transition:border-color .25s,transform .25s}
+.spec-card:hover{border-color:rgba(0,211,158,.35);transform:translateY(-3px)}
+.spec-card .k{font-family:var(--serif);font-size:1rem;font-style:italic;color:var(--teal);margin-bottom:.6rem}
+.spec-card h3{font-size:1.02rem;font-weight:600;margin-bottom:.4rem;line-height:1.35}
+.spec-card p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Como funciona — linha de comando */
+#processo{background:var(--bg-2);border-block:1px solid var(--line)}
+.pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.stage{padding:2rem 1.6rem;border-right:1px solid var(--line);position:relative;transition:background .25s}
+.stage:last-child{border-right:none}
+.stage:hover{background:var(--card-2)}
+.stage-idx{font-size:.74rem;font-weight:600;letter-spacing:.12em;color:var(--muted-2);margin-bottom:1.6rem;display:flex;justify-content:space-between}
+.stage-idx b{color:var(--teal);font-weight:600}
+.stage h3{font-size:1.1rem;font-weight:600;margin-bottom:.6rem;line-height:1.3}
+.stage p{font-size:.92rem;color:var(--muted);line-height:1.6}
+.stage em{font-style:normal;color:var(--teal)}
+.pipeline-foot{margin-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:var(--muted);font-size:.95rem}
+
+/* Serviços — bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,background .25s;min-height:230px}
+.tile:hover{border-color:rgba(0,211,158,.4);transform:translateY(-3px);background:var(--card-2)}
+.tile::after{content:"";position:absolute;right:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(0,211,158,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover::after{opacity:1}
+.t-span-3{grid-column:span 3}
+.t-span-2{grid-column:span 2}
+.t-span-4{grid-column:span 4}
+.t-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:auto}
+.t-ico{width:44px;height:44px;border-radius:12px;background:var(--teal-dim);border:1px solid rgba(0,211,158,.25);display:grid;place-items:center;font-size:1.2rem}
+.t-no{font-family:var(--serif);font-style:italic;color:var(--muted-2);font-size:1rem}
+.tile h3{font-size:1.18rem;font-weight:600;line-height:1.3;margin:1.5rem 0 .55rem}
+.tile p{font-size:.93rem;color:var(--muted);line-height:1.6;margin-bottom:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-size:.74rem;font-weight:500;color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line-2);border-radius:6px;padding:.22rem .55rem;font-family:var(--sans)}
+.tile-link{margin-top:1.2rem;align-self:flex-start;background:none;border:0;color:var(--teal);font-weight:600;cursor:pointer;font-size:.9rem;padding:.4rem 0;min-height:44px;display:inline-flex;align-items:center;gap:.4rem}
+.tile-link::after{content:"→";transition:transform .2s}
+.tile-link:hover::after{transform:translateX(4px)}
+
+/* Portfólio — lista de dados */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.f-btn{min-height:42px;padding:.45rem 1rem;border-radius:999px;background:transparent;border:1px solid var(--line-2);color:var(--muted);font-weight:500;font-size:.88rem;cursor:pointer;transition:all .2s}
+.f-btn:hover{color:var(--text);border-color:var(--text)}
+.f-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#03150F;font-weight:700}
+.log{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr) minmax(0,.55fr);gap:1.5rem;padding:1.4rem .4rem;border-bottom:1px solid var(--line);transition:background .2s,padding .2s;align-items:start}
+.row:hover{background:rgba(0,211,158,.04);padding-left:1rem}
+.row[hidden]{display:none}
+.row-cat{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);line-height:1.7}
+.row h3{font-size:1.04rem;font-weight:600;line-height:1.35;margin-bottom:.35rem}
+.row p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.row-meta{font-size:.8rem;color:var(--muted-2);line-height:1.6;text-align:right}
+
+/* Público */
+.aud-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.aud{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem 1.4rem;transition:transform .25s,border-color .25s}
+.aud:hover{transform:translateY(-3px);border-color:rgba(0,211,158,.35)}
+.aud-ico{width:50px;height:50px;border-radius:14px;background:var(--card-2);border:1px solid var(--line-2);display:grid;place-items:center;font-size:1.4rem;margin-bottom:1.2rem}
+.aud h3{font-size:1.04rem;font-weight:600;margin-bottom:.45rem;line-height:1.35}
+.aud p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Diferenciais */
+.dif-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2.5rem,6vw,5rem);align-items:start}
+.dif-list{list-style:none;display:grid;gap:.9rem}
+.dif-item{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;padding:1.4rem 1.5rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:border-color .25s}
+.dif-item:hover{border-color:rgba(0,211,158,.35)}
+.dif-n{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--gold)}
+.dif-item h3{font-size:1.04rem;font-weight:600;margin-bottom:.35rem}
+.dif-item p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* FAQ */
+.faq{display:grid;gap:.6rem;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .2s}
+.faq details[open]{border-color:rgba(0,211,158,.4)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 1.4rem;font-weight:600;font-size:1rem;min-height:56px;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--teal);flex-shrink:0;transition:transform .25s;font-weight:500}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq-a{padding:0 1.4rem 1.3rem;color:var(--muted);font-size:.96rem;line-height:1.7}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;border-radius:26px;border:1px solid rgba(0,211,158,.3);background:radial-gradient(ellipse at 80% 0%,rgba(0,211,158,.18),transparent 60%),var(--card);padding:clamp(2.5rem,6vw,4.5rem);text-align:center}
+.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.1;margin-bottom:1rem;text-wrap:balance}
+.cta h2 em{color:var(--teal);font-style:italic}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 2rem;font-size:1.05rem}
+.cta-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+
+/* Rodapé */
+footer{border-top:1px solid var(--line);background:var(--bg-2);padding:3.5rem 0 2rem;font-size:.9rem;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:2.5rem}
+footer p{max-width:40ch;margin-top:.9rem;line-height:1.6}
+footer h4{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin-bottom:1rem;font-weight:600}
+footer ul{list-style:none;display:grid;gap:.5rem}
+footer a{text-decoration:none;color:var(--muted);transition:color .2s}
+footer a:hover{color:var(--teal)}
+.foot-bottom{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.8rem;color:var(--muted-2)}
+
+/* Mobile */
+.mobile-bar{display:none}
+.fab{position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;width:56px;height:56px;border-radius:14px;background:var(--teal);color:#03150F;display:grid;place-items:center;box-shadow:0 0 30px var(--teal-glow);transition:transform .2s}
+.fab:hover{transform:translateY(-2px)}
+.fab svg{width:28px;height:28px}
+
+/* Diálogos */
+dialog{border:0;padding:0;background:transparent;width:min(580px,calc(100vw - 2rem));max-width:none;color:var(--text)}
+dialog::backdrop{background:rgba(3,6,10,.75);backdrop-filter:blur(6px)}
+.modal{background:var(--card);border:1px solid var(--line-2);border-radius:22px;padding:clamp(1.6rem,4vw,2.4rem);max-height:calc(100vh - 2rem);overflow-y:auto;position:relative;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.modal .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.6rem;font-weight:600}
+.modal h2{font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1.2;margin-bottom:.6rem;padding-right:2.5rem}
+.modal-sub{font-size:.94rem;color:var(--muted);padding-bottom:1.25rem;margin-bottom:1.5rem;border-bottom:1px solid var(--line);line-height:1.6}
+.modal-close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--text);font-size:1.1rem;cursor:pointer}
+.modal-close:hover{border-color:var(--teal);color:var(--teal)}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin-bottom:.45rem;letter-spacing:.08em;text-transform:uppercase}
+.req{color:#FF6B6B}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:.78rem .95rem;font-size:.98rem;color:var(--text);transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--teal) 50%),linear-gradient(135deg,var(--teal) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:2.4rem}
+.field select option{background:var(--card)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,211,158,.18)}
+.field textarea{min-height:120px;resize:vertical}
+.hint{font-size:.8rem;color:var(--muted-2);margin-top:.4rem;line-height:1.5}
+.form-status{margin-top:.9rem;min-height:1.4em;font-size:.9rem}
+.form-status.err{color:#FF8A8A}
+.success{display:none;padding:1.4rem 0}
+.success h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin-bottom:.4rem}
+.success p{color:var(--muted)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsivo */
+@media (max-width:1040px){
+  .nav ul li{display:none}
+  .nav ul li:has(a[href*="piloto"]){display:block}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{max-width:520px}
+  .pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage{border-bottom:1px solid var(--line)}
+  .stage:nth-child(2){border-right:none}
+  .stage:nth-child(3),.stage:nth-child(4){border-bottom:none}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .t-span-3,.t-span-2,.t-span-4{grid-column:span 1}
+  .t-span-4{grid-column:span 2}
+  .aud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about,.dif-wrap{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{padding-bottom:84px}
+  .nav .btn.desk{display:none}
+  .metrics{grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+  .metric-n{font-size:2rem}
+  .panel-sigma{font-size:5rem}
+  .panel-name{font-size:1.9rem}
+  .pipeline{grid-template-columns:1fr}
+  .stage,.stage:nth-child(2){border-right:none;border-bottom:1px solid var(--line)}
+  .stage:last-child{border-bottom:none}
+  .bento{grid-template-columns:1fr}
+  .t-span-2,.t-span-3,.t-span-4{grid-column:auto}
+  .tile{min-height:0}
+  .aud-grid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:.4rem}
+  .row-meta{text-align:left}
+  .spec{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .fab{display:none}
+  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;gap:.6rem;padding:.65rem .9rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(7,10,14,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mobile-bar .btn{flex:1;min-height:50px;font-size:.9rem;padding:.6rem .7rem}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 var(--pad) .4rem}
+  .filters::-webkit-scrollbar{display:none}
+  .f-btn{flex-shrink:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+<meta property="og:title" content="SOMAS · MN² — Soluções em Métodos e Análises em Saúde">
+<meta property="og:description" content="Consultoria científica em epidemiologia, bioestatística e métodos de pesquisa em saúde, do delineamento à publicação.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://somasmn2.netlify.app/img/capa_video_somas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#topo" class="brand" aria-label="SOMAS · MN², página inicial">
+      <span class="brand-s" aria-hidden="true">Σ</span>
+      <span class="brand-t">SOMAS <span>· MN²</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://somasmn2.netlify.app/piloto">Produtos</a></li>
+      </ul>
+    </nav>
+    <button class="btn btn-teal desk" data-open="orcamento">Solicitar orçamento</button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="pretag">Epidemiologia · Bioestatística · Saúde Pública</div>
+      <h1>Pesquisa em saúde conduzida com <em>método</em> e <span class="dim">precisão</span></h1>
+      <p class="hero-subtitulo">Abrangendo todas as etapas da pesquisa científica, do delineamento à publicação.</p>
+      <div class="hero-cta">
+        <button class="btn btn-teal" data-open="orcamento">Solicitar orçamento</button>
+        <button class="btn btn-ghost" data-open="consultoria">Agendar consultoria</button>
+      </div>
+    </div>
+    <aside class="hero-panel reveal" aria-label="Identidade visual SOMAS">
+      <div class="panel-top"><span>Análise · Métodos</span><b>● online</b></div>
+      <div class="panel-sigma" aria-hidden="true">Σ</div>
+      <div class="panel-name">SOMAS</div>
+      <div class="panel-line"></div>
+      <div class="panel-tag">Soluções em Métodos<br>e Análises em Saúde</div>
+      <p class="panel-desc">Consultoria científica especializada em epidemiologia, bioestatística, métodos de pesquisa e análise de dados quantitativos e qualitativos.</p>
+    </aside>
+  </div>
+  <div class="wrap">
+    <div class="trust reveal" role="list">
+      <div class="trust-i" role="listitem"><span class="trust-t">Excelência</span><span class="trust-d">formação nas melhores instituições científicas do país</span></div>
+      <div class="trust-i" role="listitem"><span class="trust-t">Rigor metodológico</span><span class="trust-d">do delineamento à publicação, em todas as etapas</span></div>
+      <div class="trust-i" role="listitem"><span class="trust-t">Integridade científica</span><span class="trust-d">autoria preservada e decisões analíticas documentadas</span></div>
+      <div class="trust-i" role="listitem"><span class="trust-t">Sigilo e LGPD</span><span class="trust-d">dados protegidos com formalização contratual</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Meta-análise · PRISMA</span><span>Análise espacial · LISA · Gi*</span><span>GEE · Cox · Kaplan-Meier</span><span>Validação · Delphi · IVC · CVC</span><span>Série temporal · Joinpoint</span><span>R · Stata · SPSS</span>
+    <span>Meta-análise · PRISMA</span><span>Análise espacial · LISA · Gi*</span><span>GEE · Cox · Kaplan-Meier</span><span>Validação · Delphi · IVC · CVC</span><span>Série temporal · Joinpoint</span><span>R · Stata · SPSS</span>
+  </div>
+</div>
+
+<!-- VÍDEO INSTITUCIONAL -->
+<style id="somas-video-css">
+.somas-video{background:var(--card);padding:clamp(3rem,7vw,5rem) max(1.25rem,5vw);text-align:center}
+.somas-video-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem}
+.somas-video-label::before,.somas-video-label::after{content:'';display:block;width:16px;height:2px;background:var(--teal)}
+.somas-video-titulo{font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);font-weight:400;color:var(--text);margin:0 auto 1.75rem;line-height:1.2;max-width:860px}
+.somas-video-wrap{position:relative;width:100%;max-width:860px;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.somas-video-wrap::before{content:'';display:block;padding-top:56.25%}
+.somas-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.somas-video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+</style>
+<section class="somas-video" aria-label="Vídeo institucional">
+  <div class="somas-video-label">Conheça a SOMAS</div>
+  <h2 class="somas-video-titulo">Entenda em 30 segundos como podemos avançar juntos na sua pesquisa</h2>
+  <div class="somas-video-wrap">
+    <video id="somas-video-local" src="../video/SOMAS_MN2_video.mp4" poster="../img/capa_video_somas.jpg" muted playsinline controls preload="metadata" title="SOMAS · MN² — Vídeo institucional"></video>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="kicker">Sobre a SOMAS</div>
+      <h2 class="h2">Ciência com <em>rigor</em>, entrega com clareza</h2>
+      <p>A <strong>SOMAS · MN²</strong> é uma consultoria científica especializada em epidemiologia, saúde pública e métodos de pesquisa. Atuamos em todo o ciclo, do delineamento à publicação, com foco na qualidade metodológica e na integridade científica.</p>
+      <p>Nossa atuação abrange análises estatísticas avançadas, revisões sistemáticas, validação de instrumentos, análise espacial e temporal de dados de saúde, sempre com interpretação científica rigorosa.</p>
+      <p>Trabalhamos com <strong>transparência e formalização contratual</strong>. A autoria intelectual e a responsabilidade científica do pesquisador são sempre preservadas.</p>
+    </div>
+    <div class="spec reveal">
+      <article class="spec-card"><div class="k">01</div><h3>Produção científica ativa</h3><p>Publicações regulares em periódicos indexados e conhecimento do processo de revisão por pares.</p></article>
+      <article class="spec-card"><div class="k">02</div><h3>Interpretação, não só resultados</h3><p>Qualquer ferramenta gera tabelas. Entregamos a compreensão do que os dados revelam.</p></article>
+      <article class="spec-card"><div class="k">03</div><h3>Saúde coletiva</h3><p>Epidemiologia, vigilância em saúde e análise espacial como campo de formação.</p></article>
+      <article class="spec-card"><div class="k">04</div><h3>Autoria e ética</h3><p>Cada decisão analítica é documentada para que você defenda seu trabalho.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Processo</div>
+      <h2 class="h2">Quatro etapas. Processo claro, <em>entregas visíveis.</em></h2>
+      <p class="lead">Você sabe desde o início o que será feito, em que prazo e com qual entrega.</p>
+    </div>
+    <div class="pipeline reveal">
+      <article class="stage"><div class="stage-idx"><span>ETAPA</span><b>01</b></div><h3>Apresentação do seu estudo</h3><p>Preencha o formulário com os detalhes da pesquisa. <em>Quanto mais contexto, mais precisa a avaliação.</em></p></article>
+      <article class="stage"><div class="stage-idx"><span>ETAPA</span><b>02</b></div><h3>Proposta técnica personalizada</h3><p>Respondemos por e-mail com <em>escopo, prazo e valor</em>. Sem compromisso prévio.</p></article>
+      <article class="stage"><div class="stage-idx"><span>ETAPA</span><b>03</b></div><h3>Execução com rigor científico</h3><p>Análises conduzidas conforme o acordado, com <em>documentação técnica reproduzível</em>.</p></article>
+      <article class="stage"><div class="stage-idx"><span>ETAPA</span><b>04</b></div><h3>Devolutiva e transferência</h3><p>Reunião online para você <em>sustentar os resultados</em> perante a banca ou a publicação.</p></article>
+    </div>
+    <div class="pipeline-foot reveal">
+      <span>Ainda não sabe por onde começar? Uma sessão de consultoria define o caminho.</span>
+      <button class="btn btn-ghost" data-open="consultoria">Agendar consultoria</button>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Serviços</div>
+      <h2 class="h2">Do dado à <em>conclusão</em></h2>
+      <p class="lead">Cobrimos todas as etapas da pesquisa científica, do delineamento à análise final.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t-span-4 reveal">
+        <div class="t-head"><div class="t-ico" aria-hidden="true">📊</div><span class="t-no">01</span></div>
+        <h3>Análise e modelagem estatística avançada</h3>
+        <p>Estatística descritiva e inferencial, modelos de regressão, GEE, Cox, Kaplan-Meier e pipelines automatizados em R, com avaliação de pressupostos e interpretação dos resultados.</p>
+        <div class="tags"><span class="tag">R e RStudio</span><span class="tag">GEE</span><span class="tag">Cox</span><span class="tag">Kaplan-Meier</span></div>
+        <button class="tile-link" data-open="orcamento">Solicitar orçamento</button>
+      </article>
+      <article class="tile t-span-2 reveal">
+        <div class="t-head"><div class="t-ico" aria-hidden="true">📈</div><span class="t-no">02</span></div>
+        <h3>Séries temporais em saúde</h3>
+        <p>ARIMA, joinpoint e tendências com DATASUS, SIM e SINAN.</p>
+        <div class="tags"><span class="tag">Joinpoint</span><span class="tag">DATASUS</span></div>
+        <button class="tile-link" data-open="orcamento">Solicitar orçamento</button>
+      </article>
+      <article class="tile t-span-2 reveal">
+        <div class="t-head"><div class="t-ico" aria-hidden="true">🗺️</div><span class="t-no">03</span></div>
+        <h3>Epidemiologia e análise espacial</h3>
+        <p>Autocorrelação, LISA, Gi*, Moran's I e geoprocessamento.</p>
+        <div class="tags"><span class="tag">LISA</span><span class="tag">Gi*</span></div>
+        <button class="tile-link" data-open="orcamento">Solicitar orçamento</button>
+      </article>
+      <article class="tile t-span-2 reveal">
+        <div class="t-head"><div class="t-ico" aria-hidden="true">🔬</div><span class="t-no">04</span></div>
+        <h3>Consultoria metodológica</h3>
+        <p>Delineamento, hipóteses, amostragem e planos de análise.</p>
+        <div class="tags"><span class="tag">Projetos</span><span class="tag">Teses</span></div>
+        <button class="tile-link" data-open="consultoria">Agendar sessão</button>
+      </article>
+      <article class="tile t-span-2 reveal">
+        <div class="t-head"><div class="t-ico" aria-hidden="true">📋</div><span class="t-no">05</span></div>
+        <h3>Revisões e meta-análise</h3>
+        <p>PRISMA, JBI e PRISMA-ScR, do protocolo à síntese.</p>
+        <div class="tags"><span class="tag">PRISMA</span><span class="tag">JBI</span></div>
+        <button class="tile-link" data-open="orcamento">Solicitar orçamento</button>
+      </article>
+      <article class="tile t-span-2 reveal">
+        <div class="t-head"><div class="t-ico" aria-hidden="true">✅</div><span class="t-no">06</span></div>
+        <h3>Validação de instrumentos</h3>
+        <p>Adaptação transcultural e psicometria, com Delphi, IVC e CVC.</p>
+        <div class="tags"><span class="tag">Delphi</span><span class="tag">CVC</span></div>
+        <button class="tile-link" data-open="orcamento">Solicitar orçamento</button>
+      </article>
+      <article class="tile t-span-3 reveal">
+        <div class="t-head"><div class="t-ico" aria-hidden="true">💬</div><span class="t-no">07</span></div>
+        <h3>Métodos qualitativos</h3>
+        <p>Discurso do Sujeito Coletivo, análise temática e processamento lexicométrico com IRaMuTeQ.</p>
+        <div class="tags"><span class="tag">DSC</span><span class="tag">IRaMuTeQ</span><span class="tag">Análise temática</span></div>
+        <button class="tile-link" data-open="orcamento">Solicitar orçamento</button>
+      </article>
+      <article class="tile t-span-3 reveal">
+        <div class="t-head"><div class="t-ico" aria-hidden="true">🧮</div><span class="t-no">08</span></div>
+        <h3>Linkage e integração de bases</h3>
+        <p>Tratamento de grandes bases em saúde, painéis de indicadores e relatórios automatizados em R Markdown.</p>
+        <div class="tags"><span class="tag">Big data em saúde</span><span class="tag">R Markdown</span></div>
+        <button class="tile-link" data-open="orcamento">Solicitar orçamento</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Projetos entregues</div>
+      <h2 class="h2">Exemplos reais de <em>entregas</em></h2>
+      <p class="lead">Pequena amostra de projetos conduzidos em contextos reais, apresentados de forma anonimizada.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filtrar projetos">
+      <button class="f-btn" aria-pressed="true" data-f="todos">Todos</button>
+      <button class="f-btn" aria-pressed="false" data-f="secundarios">Dados secundários</button>
+      <button class="f-btn" aria-pressed="false" data-f="primarios">Dados primários</button>
+      <button class="f-btn" aria-pressed="false" data-f="espacial">Espacial e temporal</button>
+    </div>
+    <div class="log reveal" id="log">
+      <article class="row" data-c="secundarios"><div class="row-cat">Síntese de evidências<br>Meta-análise · PRISMA</div><div><h3>Incidência de eventos adversos pós-vacinação: revisão sistemática com síntese quantitativa</h3><p>Síntese de 160 estudos observacionais com quatro métricas de incidência e análises por subgrupo.</p></div><div class="row-meta">Dados secundários<br>Revisão sistemática · Artigo</div></article>
+      <article class="row" data-c="secundarios espacial"><div class="row-cat">Vigilância epidemiológica<br>LISA · Gi* · Cluster</div><div><h3>Distribuição espacial e clusters de eventos adversos em território estadual</h3><p>Mais de 23 mil notificações, com autocorrelação espacial global e local e escore sintético de risco.</p></div><div class="row-meta">Dados secundários<br>Estudo ecológico · Artigo</div></article>
+      <article class="row" data-c="secundarios espacial"><div class="row-cat">Urgência e emergência<br>Espacial · Temporal · Textual</div><div><h3>Atendimentos em saúde mental por serviço de urgência: análise multidimensional</h3><p>Mais de 36 mil atendimentos ao longo de 10 anos, com análise espacial, série temporal e mineração de texto.</p></div><div class="row-meta">Dados secundários<br>Estudo ecológico · Dissertação</div></article>
+      <article class="row" data-c="secundarios"><div class="row-cat">Saúde da mulher<br>Série histórica · DATASUS</div><div><h3>Perfil de exames citopatológicos cervicais: série histórica de 11 anos</h3><p>Mais de 31 mil exames, com índice de positividade e razão ASC/SIL por faixa etária.</p></div><div class="row-meta">Dados secundários<br>Estudo ecológico · Dissertação</div></article>
+      <article class="row" data-c="primarios"><div class="row-cat">Saúde do idoso<br>GEE · Multi-desfecho</div><div><h3>Autocuidado e qualidade de vida em idosos: estudo multicêntrico internacional</h3><p>Mais de 400 participantes em três municípios e dois países, com abordagem multivariada.</p></div><div class="row-meta">Dados primários<br>Estudo transversal · Artigo</div></article>
+      <article class="row" data-c="primarios"><div class="row-cat">Saúde mental<br>GEE · Gamma</div><div><h3>Intervenção de bem-estar em universitários: trajetória longitudinal</h3><p>Seis momentos de avaliação e três grupos de exposição, com modelagem por GEE e distribuição Gamma.</p></div><div class="row-meta">Longitudinal · Dados primários<br>Tese de doutorado</div></article>
+      <article class="row" data-c="primarios"><div class="row-cat">Educação em saúde<br>Psicometria · GEE</div><div><h3>Prontidão para aprendizagem interprofissional: análise psicométrica</h3><p>Estudantes de seis cursos da saúde, com confiabilidade (α e Ω) e modelo GEE ajustado.</p></div><div class="row-meta">Dados primários<br>Quase-experimental · Artigo</div></article>
+      <article class="row" data-c="primarios"><div class="row-cat">Estudo metodológico<br>CVC · RVC · IVC · Delphi</div><div><h3>Instrumento de avaliação motora em escolares: três rodadas Delphi</h3><p>Painel de 36 especialistas, com análise quantitativa de CVC, RVC e IVC.</p></div><div class="row-meta">Pesquisa metodológica<br>Tese de doutorado</div></article>
+      <article class="row" data-c="primarios"><div class="row-cat">Saúde do trabalhador<br>Pipeline · R</div><div><h3>Qualidade de vida no trabalho: pipeline analítico automatizado</h3><p>Relatório reprodutível com 22 checagens de qualidade de dados e 10 escores pareados.</p></div><div class="row-meta">Dados primários · Longitudinal<br>Tese de doutorado</div></article>
+      <article class="row" data-c="primarios"><div class="row-cat">Saúde infantil<br>Psicometria · Prevalência</div><div><h3>Sintomas de ansiedade em crianças em situação de vulnerabilidade social: análise psicométrica</h3><p>Crianças de 7 a 9 anos, com análise psicométrica de escala específica, classificação normativa e estimativa de prevalência.</p></div><div class="row-meta">Dados primários<br>Estudo transversal · Projeto</div></article>
+      <article class="row" data-c="primarios"><div class="row-cat">Saúde mental · Cirurgia<br>Validação · Protocolo</div><div><h3>Protocolo assistencial de enfermagem para saúde mental no perioperatório: construção e validação</h3><p>Protocolo para o cuidado em saúde mental no perioperatório de cirurgia de grande porte, validado com especialistas.</p></div><div class="row-meta">Pesquisa metodológica<br>Tese de doutorado</div></article>
+      <article class="row" data-c="primarios"><div class="row-cat">Saúde bucal<br>Pipeline · Regressão logística</div><div><h3>Diagnóstico remoto de lesões orais por imagem: relatório técnico-científico</h3><p>Projeto aprovado em chamada pública de fomento, com pipeline automatizado de tabela descritiva, regressão logística e figuras.</p></div><div class="row-meta">Dados primários<br>Estudo transversal · Relatório de fomento</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="publico" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Para quem</div>
+      <h2 class="h2">Quem avança com a <em>SOMAS</em></h2>
+      <p class="lead">Atendemos quem faz pesquisa em saúde com seriedade e precisa de apoio qualificado nos métodos.</p>
+    </div>
+    <div class="aud-grid">
+      <article class="aud reveal"><div class="aud-ico" aria-hidden="true">🎓</div><h3>Mestrandos e doutorandos</h3><p>Do projeto à defesa, com apoio metodológico e analítico em cada etapa.</p></article>
+      <article class="aud reveal"><div class="aud-ico" aria-hidden="true">🔭</div><h3>Pesquisadores e docentes</h3><p>Análises complexas e suporte para publicar com qualidade e dentro dos prazos.</p></article>
+      <article class="aud reveal"><div class="aud-ico" aria-hidden="true">🏥</div><h3>Serviços de saúde</h3><p>Estudos epidemiológicos e indicadores para decisões baseadas em evidências.</p></article>
+      <article class="aud reveal"><div class="aud-ico" aria-hidden="true">🏛️</div><h3>Universidades e grupos</h3><p>Suporte a programas de pós-graduação e grupos de pesquisa.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="diferenciais" style="padding-top:0">
+  <div class="wrap dif-wrap">
+    <div class="reveal">
+      <div class="kicker">Por que a SOMAS</div>
+      <h2 class="h2">O que nos <em>diferencia</em></h2>
+      <p class="lead">Não entregamos apenas tabelas. Entregamos a leitura científica que sustenta o seu trabalho.</p>
+    </div>
+    <ul class="dif-list reveal">
+      <li class="dif-item"><div class="dif-n">01</div><div><h3>Produção científica ativa</h3><p>Conhecemos a revisão por pares e antecipamos o que os avaliadores vão perguntar.</p></div></li>
+      <li class="dif-item"><div class="dif-n">02</div><div><h3>Interpretação, não apenas resultados</h3><p>Cada análise vem acompanhada do que ela significa para a sua argumentação.</p></div></li>
+      <li class="dif-item"><div class="dif-n">03</div><div><h3>Experiência consolidada</h3><p>Mais de uma década em epidemiologia, bioestatística e análise de dados em saúde.</p></div></li>
+      <li class="dif-item"><div class="dif-n">04</div><div><h3>Autoria preservada e ética</h3><p>Formalização contratual e documentação de cada decisão analítica.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Perguntas frequentes</div>
+      <h2 class="h2">Dúvidas <em>comuns</em></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>A coleta de dados ainda não começou. É possível solicitar apoio agora?</summary><div class="faq-a">Sim, e essa é a etapa mais estratégica. Intervir antes da coleta permite estruturar o delineamento, selecionar variáveis com critério e dimensionar a amostra.</div></details>
+      <details><summary>Os dados já foram coletados, mas não sei quais análises realizar.</summary><div class="faq-a">Elaboramos um plano analítico a partir dos seus objetivos e da base, executamos as análises e entregamos um relatório técnico completo.</div></details>
+      <details><summary>Como funciona a autoria? A SOMAS será creditada no artigo?</summary><div class="faq-a">Depende do escopo. Para análises pontuais, o reconhecimento usual é nos agradecimentos. Quando a participação é mais ampla, a autoria pode ser discutida com base nas diretrizes do ICMJE. Tudo é formalizado em contrato.</div></details>
+      <details><summary>Minha base de dados é sigilosa. Como é tratada?</summary><div class="faq-a">Com rigor contratual e em conformidade com a LGPD, incluindo cláusulas de confidencialidade. Os dados são usados apenas para os fins contratados.</div></details>
+      <details><summary>Em quanto tempo recebo o orçamento?</summary><div class="faq-a">Em até 48 horas úteis. Enviar a descrição completa do estudo agiliza a proposta.</div></details>
+      <details><summary>Existe preço fixo ou valor mínimo?</summary><div class="faq-a">Não há tabela fixa. Cada proposta é elaborada após a análise da sua necessidade, sem valor mínimo, e é enviada antes de qualquer início.</div></details>
+      <details><summary>Atendem pesquisas fora da enfermagem e da epidemiologia?</summary><div class="faq-a">Sim. Atendemos medicina, farmácia, nutrição, fisioterapia, odontologia, psicologia da saúde e áreas afins, desde que a pesquisa envolva dados ou métodos científicos em saúde.</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Pronto para avançar na sua <em>pesquisa</em>?</h2>
+      <p>Descreva seu estudo e o que precisa resolver. Retornamos em até 48 horas úteis com uma proposta adequada.</p>
+      <div class="cta-btns">
+        <button class="btn btn-teal" data-open="orcamento">Solicitar orçamento gratuito</button>
+        <button class="btn btn-ghost" data-open="consultoria">Agendar consultoria</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#topo" class="brand"><span class="brand-s" aria-hidden="true">Σ</span><span class="brand-t">SOMAS <span>· MN²</span></span></a>
+        <p>Soluções em Métodos e Análises em Saúde. Consultoria científica em epidemiologia, bioestatística e métodos de pesquisa.</p>
+      </div>
+      <div><h4>Contato</h4><ul><li><a href="mailto:somas.mn2@gmail.com">✉ E-mail SOMAS · MN²</a></li><li><a href="https://wa.me/5535997414933" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a href="https://www.instagram.com/somas.mn2/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@somas.mn2" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+      <div><h4>Navegação</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://somasmn2.netlify.app/piloto">Produtos</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span class="ano">2026</span> SOMAS · MN² — MN2 Ciência e Dados Ltda.</span><span>Dados tratados com sigilo e formalização contratual.</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5535997414933" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.847L.057 23.868a.5.5 0 0 0 .611.611l6.084-1.462A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.373l-.36-.214-3.713.893.909-3.624-.235-.372A9.818 9.818 0 1 1 12 21.818z"/></svg>
+</a>
+
+<div class="mobile-bar" role="region" aria-label="Ações rápidas">
+  <button class="btn btn-teal" data-open="orcamento">Orçamento</button>
+  <button class="btn btn-ghost" data-open="consultoria">Consultoria</button>
+</div>
+
+<dialog id="dlg-orcamento" aria-labelledby="t-orc">
+  <div class="modal">
+    <button class="modal-close" type="button" data-close aria-label="Fechar">✕</button>
+    <div class="k">Orçamento</div>
+    <h2 id="t-orc">Solicitar orçamento para análise de dados</h2>
+    <p class="modal-sub">Preencha o formulário para receber uma proposta sem compromisso, por e-mail, após a avaliação da sua demanda.</p>
+    <form data-form="orcamento" novalidate>
+      <div class="field"><label for="o-nome">Nome completo <span class="req" aria-hidden="true">*</span></label><input id="o-nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome completo"></div>
+      <div class="field"><label for="o-email">E-mail <span class="req" aria-hidden="true">*</span></label><input id="o-email" name="email" type="email" autocomplete="email" required placeholder="seu@email.com"><div class="hint">Retornaremos exclusivamente por e-mail.</div></div>
+      <div class="field"><label for="o-nivel">Nível da pesquisa <span class="req" aria-hidden="true">*</span></label><select id="o-nivel" name="nivel" required><option value="">Selecione…</option><option>Dissertação de mestrado</option><option>Tese de doutorado</option><option>Pesquisa de docente ou pesquisador</option><option>Projeto institucional</option><option>Outro</option></select></div>
+      <div class="field"><label for="o-msg">Descreva sua demanda <span class="req" aria-hidden="true">*</span></label><textarea id="o-msg" name="mensagem" required placeholder="Objetivo do estudo, variáveis envolvidas e software utilizado."></textarea></div>
+      <button class="btn btn-teal" type="submit" style="width:100%">Enviar solicitação</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="success" role="alert" data-success><h3>Solicitação recebida.</h3><p>Retornaremos por e-mail em até 48 horas úteis.</p></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-consultoria" aria-labelledby="t-cons">
+  <div class="modal">
+    <button class="modal-close" type="button" data-close aria-label="Fechar">✕</button>
+    <div class="k">Consultoria</div>
+    <h2 id="t-cons">Agendar consultoria metodológica</h2>
+    <p class="modal-sub">Sessão individual voltada às especificidades do seu estudo. Informe seu e-mail e entraremos em contato para agendar.</p>
+    <form data-form="consultoria" novalidate>
+      <div class="field"><label for="c-nome">Nome completo <span class="req" aria-hidden="true">*</span></label><input id="c-nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome completo"></div>
+      <div class="field"><label for="c-email">E-mail <span class="req" aria-hidden="true">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required placeholder="seu@email.com"></div>
+      <div class="field"><label for="c-nivel">Nível da pesquisa <span class="req" aria-hidden="true">*</span></label><select id="c-nivel" name="nivel" required><option value="">Selecione…</option><option>Dissertação de mestrado</option><option>Tese de doutorado</option><option>Pesquisa de docente ou pesquisador</option><option>Projeto institucional</option><option>Outro</option></select></div>
+      <div class="field"><label for="c-msg">Etapa e dificuldade <span class="req" aria-hidden="true">*</span></label><textarea id="c-msg" name="mensagem" required placeholder="Em que fase está a pesquisa? Qual é a dificuldade metodológica?"></textarea></div>
+      <button class="btn btn-teal" type="submit" style="width:100%">Enviar solicitação</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="success" role="alert" data-success><h3>Solicitação recebida.</h3><p>Entraremos em contato em até 48 horas úteis.</p></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbzdTHM4f15THW8nH-_3PHYroDM-SKECEOYC7AJrPWsdZ1wOKZtDhwru11spJqX4DsEv/exec';
+  var TIPOS={orcamento:'Solicitação de orçamento',consultoria:'Solicitação de consultoria'};
+  document.querySelectorAll('.ano').forEach(function(el){el.textContent=new Date().getFullYear();});
+
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var d=document.getElementById('dlg-'+b.getAttribute('data-open'));
+      if(!d)return;
+      d.showModal?d.showModal():d.setAttribute('open','');
+      var f=d.querySelector('input,select,textarea'); if(f)setTimeout(function(){f.focus();},50);
+    });
+  });
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.querySelector('[data-close]').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
+    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+  });
+
+  document.querySelectorAll('form[data-form]').forEach(function(form){
+    var tipo=form.getAttribute('data-form');
+    var btn=form.querySelector('button[type="submit"]');
+    var status=form.querySelector('.form-status');
+    var dlg=form.closest('dialog');
+    var ok=dlg.querySelector('[data-success]');
+    var label=btn.textContent;
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); status.textContent=''; status.classList.remove('err');
+      if(!form.checkValidity()){form.reportValidity();status.textContent='Preencha os campos obrigatórios (*).';status.classList.add('err');return;}
+      var d=new FormData(form);
+      var payload={tipo:TIPOS[tipo],nome:(d.get('nome')||'').trim(),email:(d.get('email')||'').trim(),nivel:d.get('nivel')||'',mensagem:(d.get('mensagem')||'').trim()};
+      btn.disabled=true; btn.textContent='Enviando…';
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),mode:'no-cors'})
+        .then(function(){form.hidden=true;ok.style.display='block';form.reset();})
+        .catch(function(){status.textContent='Não foi possível enviar agora. Tente novamente ou escreva para somas.mn2@gmail.com.';status.classList.add('err');})
+        .finally(function(){btn.disabled=false;btn.textContent=label;});
+    });
+    dlg.addEventListener('close',function(){form.hidden=false;ok.style.display='none';status.textContent='';});
+  });
+
+  var fb=document.querySelectorAll('.f-btn');
+  var rows=document.querySelectorAll('#log .row');
+  fb.forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-f');
+      fb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      rows.forEach(function(r){var c=r.getAttribute('data-c').split(' ');r.hidden=!(k==='todos'||c.indexOf(k)!==-1);});
+    });
+  });
+
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rv.forEach(function(el){io.observe(el);});
+  } else { rv.forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+<script id="somas-video-auto">
+(function(){
+  var v=document.getElementById('somas-video-local');
+  if(!v)return;
+  v.volume=0.5;
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='somas-som';btn.innerHTML='&#128266; Ativar som';btn.hidden=true;
+  btn.style.cssText='position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;padding:12px 22px;border-radius:999px;border:0;background:rgba(15,138,106,.95);color:#fff;font:600 16px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)';
+  v.parentNode.appendChild(btn);
+  function comSom(){v.muted=false;v.volume=0.5;btn.hidden=true;if(v.paused)v.play().catch(function(){});}
+  btn.addEventListener('click',comSom);
+  ['pointerdown','keydown','touchend'].forEach(function(t){document.addEventListener(t,function(){if(v.dataset.tocando==='1'&&v.muted)comSom();},{passive:true});});
+  function tocar(){
+    v.muted=false;v.volume=0.5;
+    v.play().then(function(){v.dataset.tocando='1';btn.hidden=true;}).catch(function(){
+      v.muted=true;
+      v.play().then(function(){v.dataset.tocando='1';btn.hidden=false;}).catch(function(){btn.hidden=false;});
+    });
+  }
+  v.addEventListener('volumechange',function(){if(!v.muted)btn.hidden=true;});
+  if(!('IntersectionObserver' in window)){tocar();return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){if(v.paused)tocar();}
+      else if(!v.paused){v.pause();}
+    });
+  },{threshold:.5});
+  io.observe(v);
+})();
+</script>
+<style id="selo-versao">.selo-versao{position:fixed;left:14px;bottom:14px;z-index:200;font:600 13px/1 system-ui,sans-serif;letter-spacing:.04em;padding:9px 13px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.25);pointer-events:none}@media(max-width:900px){.selo-versao{bottom:auto;top:76px}}</style><div class="selo-versao" aria-hidden="true">Versão B · prévia para votação</div>
+</body>
+</html>
